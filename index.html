@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Тёплая история о звёздах, воспоминаниях и дне рождения Регины.">
+  <meta name="theme-color" content="#080c1a">
+  <title>Маленькая вселенная для Регины</title>
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js-enabled');
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="journey-pending">
+  <a class="skip-link" href="#birthday-message">Перейти к содержанию</a>
+
+  <!-- Ambient 3D Sky Canvas & Multi-Depth Parallax Atmosphere -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <canvas id="sky-canvas" class="sky-canvas"></canvas>
+    <div class="volumetric-beam volumetric-beam--primary"></div>
+    <div class="volumetric-beam volumetric-beam--secondary"></div>
+    <div class="nebula-glow nebula-glow--gold"></div>
+    <div class="nebula-glow nebula-glow--lavender"></div>
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+    <div class="cloud-layer cloud-layer--far"></div>
+    <div class="cloud-layer cloud-layer--back"></div>
+    <div class="cloud-layer cloud-layer--front"></div>
+  </div>
+
+  <!-- Top Navigation (Appears after starting the journey) -->
+  <header class="site-header" id="site-header" aria-hidden="true">
+    <nav class="site-nav container" aria-label="Основная навигация">
+      <a class="nav-brand" href="#birthday-message">
+        <span class="nav-star" aria-hidden="true"></span>
+        <span>Для Регины</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Открыть меню"
+      >
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#birthday-message">Поздравление</a></li>
+          <li><a class="nav-link" href="#sky-memories">Воспоминания</a></li>
+          <li><a class="nav-link" href="#letter">Письмо</a></li>
+          <li><a class="nav-link" href="#little-universe">Вселенная</a></li>
+        </ul>
+        <button type="button" class="btn-replay-nav" id="replay-nav-btn">
+          Повторить вступление
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- A. Opening Experience: 3D Star World -->
+  <section
+    class="opening-screen"
+    id="opening-screen"
+    aria-label="Вступление"
+  >
+    <div class="opening-3d-stage" id="opening-3d-stage">
+      <div class="opening-depth-far" aria-hidden="true">
+        <div class="opening-screen__halo"></div>
+        <div class="celestial-orbit celestial-orbit--opening">
+          <span class="celestial-orbit__ring celestial-orbit__ring--outer"></span>
+          <span class="celestial-orbit__ring celestial-orbit__ring--inner"></span>
+          <span class="celestial-orbit__node celestial-orbit__node--a"></span>
+          <span class="celestial-orbit__node celestial-orbit__node--b"></span>
+        </div>
+      </div>
+
+      <div class="opening-depth-mid" aria-hidden="true">
+        <span class="opening-orb opening-orb--left"></span>
+        <span class="opening-orb opening-orb--right"></span>
+        <span class="opening-cloud-wisp opening-cloud-wisp--left"></span>
+        <span class="opening-cloud-wisp opening-cloud-wisp--right"></span>
+      </div>
+
+      <div class="opening-screen__content">
+        <div class="celestial-crest" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="30" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+            <circle cx="40" cy="40" r="19" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M40 12L43.8 36.2L68 40L43.8 43.8L40 68L36.2 43.8L12 40L36.2 36.2L40 12Z" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <p class="opening-screen__eyebrow">Маленькая вселенная</p>
+        <h1 class="opening-screen__title">С днём рождения, Регина!</h1>
+        <p class="opening-screen__subtitle">Сегодня весь этот маленький мир светит для тебя.</p>
+
+        <button type="button" class="btn-primary opening-screen__btn" id="start-journey-btn">
+          <span>Начать путешествие</span>
+          <span class="btn-glow" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Journey -->
+  <main class="main-content" id="main-content" hidden>
+    <!-- B. Birthday Message -->
+    <section class="section section--message" id="birthday-message" tabindex="-1">
+      <div class="container container--narrow">
+        <div class="reveal-block depth-reveal">
+          <div class="section-ornament" aria-hidden="true">
+            <span></span>
+          </div>
+          <h2 class="section-title">Сегодня твой день</h2>
+
+          <div class="glass-card message-card">
+            <p class="lead-text">
+              Пусть этот день будет наполнен тихим светом, теплом и ощущением настоящего праздника.
+            </p>
+            <p>
+              Желаю тебе искреннего счастья — такого, от которого на душе становится спокойно и светло. Пусть твой новый год жизни принесёт много приятных открытий, добрых впечатлений и моментов, которые захочется бережно хранить в памяти.
+            </p>
+            <p>
+              Пусть все твои мечты и стремления постепенно находят путь к исполнению, а каждый новый день обязательно дарит тебе повод для тёплой улыбки.
+            </p>
+
+            <div class="wish-interactive">
+              <button type="button" class="btn-secondary" id="wish-light-btn">
+                Зажечь огонёк пожелания
+              </button>
+              <p class="wish-interactive__output" id="wish-light-output" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Our Sky Memories: 3D Floating Gallery -->
+    <section class="section section--memories" id="sky-memories">
+      <div class="container">
+        <div class="reveal-block depth-reveal section-header">
+          <div class="section-ornament" aria-hidden="true">
+            <span></span>
+          </div>
+          <h2 class="section-title">Наши маленькие воспоминания</h2>
+          <p class="section-intro">
+            Иногда самые прекрасные моменты рождаются во время маленьких приключений.
+          </p>
+        </div>
+
+        <div class="memories-grid">
+          <figure class="memory-card reveal-block depth-reveal" data-delay="1">
+            <div class="memory-card__float memory-card__float--one">
+              <div class="memory-card__frame" data-tilt-card>
+                <button
+                  type="button"
+                  class="memory-card__trigger"
+                  aria-label="Открыть первое воспоминание крупнее"
+                  data-lightbox-src="assets/sky-memory-01.webp"
+                  data-lightbox-caption="Свет звёзд, тихий полёт и ощущение, что время может немного подождать."
+                >
+                  <img
+                    class="memory-card__img"
+                    src="assets/sky-memory-01.webp"
+                    alt="Воспоминание из игры Sky: Children of the Light — совместное мгновение под звёздным небом"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="memory-card__fallback" aria-hidden="true">
+                    Первое воспоминание скоро появится здесь
+                  </span>
+                </button>
+                <span class="memory-card__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption class="memory-card__caption">
+              Свет звёзд, тихий полёт и ощущение, что время может немного подождать.
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card reveal-block depth-reveal" data-delay="2">
+            <div class="memory-card__float memory-card__float--two">
+              <div class="memory-card__frame" data-tilt-card>
+                <button
+                  type="button"
+                  class="memory-card__trigger"
+                  aria-label="Открыть второе воспоминание крупнее"
+                  data-lightbox-src="assets/sky-memory-02.webp"
+                  data-lightbox-caption="Маленькие мгновения рядом с тобой превращаются в самые тёплые истории."
+                >
+                  <img
+                    class="memory-card__img"
+                    src="assets/sky-memory-02.webp"
+                    alt="Воспоминание из игры Sky: Children of the Light — тёплая встреча среди облаков и света"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="memory-card__fallback" aria-hidden="true">
+                    Второе воспоминание скоро появится здесь
+                  </span>
+                </button>
+                <span class="memory-card__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption class="memory-card__caption">
+              Маленькие мгновения рядом с тобой превращаются в самые тёплые истории.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. A Letter for Regina: 3D Envelope & Paper Experience -->
+    <section class="section section--letter" id="letter">
+      <div class="container container--narrow">
+        <div class="reveal-block depth-reveal section-header">
+          <div class="section-ornament" aria-hidden="true">
+            <span></span>
+          </div>
+          <h2 class="section-title">Несколько слов для тебя</h2>
+        </div>
+
+        <article class="letter-envelope reveal-block depth-reveal" id="letter-envelope">
+          <div class="letter-3d-stage">
+            <div class="envelope-flap" aria-hidden="true">
+              <div class="envelope-flap__face envelope-flap__face--front"></div>
+              <div class="envelope-flap__face envelope-flap__face--back"></div>
+            </div>
+
+            <div class="letter-paper">
+              <div class="letter-paper__header">
+                <span class="letter-paper__seal-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45"/>
+                    <path d="M24 8L26.5 21.5L40 24L26.5 26.5L24 40L21.5 26.5L8 24L21.5 21.5L24 8Z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <p class="letter-paper__label">Письмо, которое я хочу подарить тебе</p>
+                <button
+                  type="button"
+                  class="btn-letter-toggle"
+                  id="letter-toggle-btn"
+                  aria-expanded="false"
+                  aria-controls="letter-body"
+                >
+                  Открыть письмо
+                </button>
+              </div>
+
+              <div class="letter-paper__body" id="letter-body" hidden>
+                <div class="letter-paper__inner">
+                  <p class="letter-salutation">Дорогая Регина,</p>
+                  <p>
+                    Между Индонезией и Узбекистаном лежат тысячи километров. Нас разделяют разные часовые пояса, разные города и небо над разными странами. Но, несмотря на всё это расстояние, ты остаёшься человеком, который невероятно близок моему сердцу.
+                  </p>
+                  <p>
+                    Знаешь, Регина, я никогда прежде не встречал девушку, которая понимала бы мои чувства так, как понимаешь их ты.
+                  </p>
+                  <p>
+                    Ты стала для меня человеком, рядом с которым я могу быть самим собой. Тем, кому хочется рассказывать о своей радости и с кем можно разделить грусть. Мне не нужно прятать свои переживания или притворяться, что всё всегда хорошо. И за это я благодарен тебе больше, чем способны выразить обычные слова.
+                  </p>
+                  <p>
+                    Твоё присутствие и твоя поддержка помогли мне вновь почувствовать радость простой, обычной жизни — замечать маленькие счастливые моменты, чаще улыбаться, находить силы проходить через непростые дни и верить, что впереди обязательно будет что-то хорошее.
+                  </p>
+                  <p>
+                    Ты стала для меня не просто человеком, с которым хочется разделить счастливые мгновения. Ты стала тем, с кем хочется делить и тихие вечера, и долгие разговоры, и моменты, когда на душе немного тяжело. Мне дорого знать, что есть человек, которому хочется открыть своё сердце.
+                  </p>
+                  <p>
+                    Спасибо тебе за всё, Регина. За твоё понимание, за терпение, за доброту, за каждое мгновение тепла, которое ты мне даришь. Возможно, я не всегда умею подобрать правильные слова, но я хочу, чтобы ты знала: твоё присутствие в моей жизни значит для меня невероятно много.
+                  </p>
+                  <p>
+                    В твой день рождения я желаю тебе долгих и счастливых лет жизни. Желаю крепкого здоровья, душевного спокойствия, исполнения самых заветных мечтаний и бесконечного количества причин улыбаться. Пусть жизнь будет к тебе добра, пусть впереди тебя ждёт множество прекрасных событий, а сердце никогда не забывает, насколько ты замечательна.
+                  </p>
+                  <p>
+                    И знаешь, чего я хочу больше всего? Чтобы впереди у нас было ещё очень много времени. Чтобы мы продолжали идти рядом, открывали новые миры, собирали маленькие воспоминания и поддерживали друг друга не только в радостные, но и в трудные дни.
+                  </p>
+                  <p>
+                    Я хочу, чтобы мы оставались вместе как можно дольше, чтобы наша общая история продолжалась год за годом, пока сама жизнь однажды не разлучит нас.
+                  </p>
+                  <p>
+                    Спасибо тебе за то, что ты есть. За то, что ты именно такая. И за то, что среди бесконечного количества людей наши пути однажды пересеклись.
+                  </p>
+                  <p class="letter-closing">С днём рождения, моя дорогая Регина.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- E. Our Little Universe -->
+    <section class="section section--universe" id="little-universe">
+      <div class="container container--narrow">
+        <div class="reveal-block depth-reveal universe-card">
+          <div class="universe-celestial-wrap" aria-hidden="true">
+            <div class="celestial-orbit celestial-orbit--universe">
+              <span class="celestial-orbit__ring celestial-orbit__ring--outer"></span>
+              <span class="celestial-orbit__ring celestial-orbit__ring--inner"></span>
+            </div>
+            <div class="celestial-crest celestial-crest--small">
+              <svg viewBox="0 0 80 80" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="26" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+                <path d="M40 14L43.4 36.6L66 40L43.4 43.4L40 66L36.6 43.4L14 40L36.6 36.6L40 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+
+          <h2 class="section-title">Наше маленькое приключение продолжается</h2>
+          <p class="universe-description">
+            В этом мире ещё так много небес, которые можно открыть, столько тёплых воспоминаний, которые только ждут своего часа, и столько историй, которые ещё не написаны.
+          </p>
+          <p class="universe-closing">
+            Пусть впереди тебя ждёт ещё больше света, счастья и прекрасных мгновений.
+          </p>
+
+          <div class="universe-actions">
+            <button type="button" class="btn-secondary" id="replay-opening-btn">
+              Повторить вступление
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="site-footer__text">Создано с теплом, специально для Регины.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal for Sky Memories -->
+  <div
+    class="lightbox"
+    id="memory-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Просмотр воспоминания"
+    hidden
+  >
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog">
+      <button type="button" class="lightbox__close" id="lightbox-close-btn" aria-label="Закрыть">
+        Закрыть
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" id="lightbox-img" src="" alt="">
+        <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
